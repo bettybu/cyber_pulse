@@ -1,414 +1,885 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSINT & Cyber Threat Dashboard</title>
-    <style>
-        body {
-            background-color: #0f172a;
-            color: #f8fafc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            margin: 0;
-            padding: 40px 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        header {
-            border-bottom: 2px solid #334155;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
-        h1 {
-            color: #38bdf8;
-            margin: 0 0 10px 0;
-            font-size: 28px;
-        }
-        .subtitle {
-            color: #94a3b8;
-            font-size: 14px;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        .card {
-            background-color: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s, border-color 0.2s;
-            position: relative;
-        }
-        .card:hover {
-            transform: translateY(-3px);
-            border-color: #38bdf8;
-        }
-        .pl-flag {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            font-size: 24px;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
-        }
-        .cow-special-card {
-            border-color: #f472b6 !important;
-            background: linear-gradient(135deg, #1e293b 0%, #3b0764 100%);
-        }
-        .tag {
-            background-color: #0284c7;
-            color: white;
-            font-size: 11px;
-            font-weight: bold;
-            padding: 4px 8px;
-            border-radius: 4px;
-            align-self: flex-start;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-        }
-        .date-text {
-            font-size: 11px;
-            color: #94a3b8;
-            font-weight: 500;
-        }
-        h3 {
-            font-size: 16px;
-            line-height: 1.4;
-            margin: 0 0 10px 0;
-            color: #f1f5f9;
-            padding-right: 25px;
-        }
-        .summary-text {
-            font-size: 14px;
-            color: #94a3b8;
-            line-height: 1.5;
-            margin: 0 0 15px 0;
-        }
-        .read-more {
-            color: #38bdf8;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
-            margin-top: auto;
-        }
-        .read-more:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <meta name="author" content="bettybu">
+    <link rel="icon" type="image/png" href="app/static/favicon.png">
+    <link rel="stylesheet" href="app/static/style.css">
+    <title>Cyber Pulse – OSINT & Cyber Daily Feed</title>
 </head>
-<body>
+<body data-static="1">
     <div class="container">
-        <header>
-            <h1>🛡️ OSINT & Cyber Daily Feed</h1>
-                <div class="subtitle">Daily cybersecurity news overview, updated every day at 8:00 AM - your morning coffee with a Cyber Cow ☕ 🐂<br>Last update: 2026-12-20 11:57</div>
+        <header class="site-header">
+            <div class="title-row">
+                <h1><a href="">🛡️ Cyber Pulse</a></h1>
+                <span class="badge badge-version" title="Application version">v2.1.0</span>
+                <span class="badge badge-live" title="Data source mode">LIVE</span>
+                <button type="button" id="snow-toggle" class="snow-btn" aria-pressed="false" title="Christmas mode">❄️ Snow</button>
+            </div>
+            <p class="subtitle">OSINT &amp; cybersecurity news digest – your morning coffee with a Cyber Cow ☕ 🐂</p>
         </header>
+
         
-        <div class="grid">
+<form class="toolbar" id="filters" method="get" action="">
+    <label class="field field-grow">
+        <span>Search</span>
+        <input type="search" name="q" id="q" value="" maxlength="100"
+               placeholder="e.g. ransomware, phishing, CVE…" autocomplete="off">
+    </label>
+    <label class="field">
+        <span>Source</span>
+        <select name="source" id="source">
+            <option value="">All sources</option>
             
-    <article class="card">
+            <option value="@sansisc.bsky.social" >@sansisc.bsky.social</option>
+            
+            <option value="@securityrss.bsky.social" >@securityrss.bsky.social</option>
+            
+            <option value="@shadowserver.bsky.social" >@shadowserver.bsky.social</option>
+            
+            <option value="bellingcat.com" >bellingcat.com</option>
+            
+            <option value="bleepingcomputer.com" >bleepingcomputer.com</option>
+            
+            <option value="cert.pl" >cert.pl</option>
+            
+            <option value="citizenlab.ca" >citizenlab.ca</option>
+            
+            <option value="cyberscoop.com" >cyberscoop.com</option>
+            
+            <option value="darkreading.com" >darkreading.com</option>
+            
+            <option value="feeds.feedburner.com" >feeds.feedburner.com</option>
+            
+            <option value="forensicfocus.com" >forensicfocus.com</option>
+            
+            <option value="krebsonsecurity.com" >krebsonsecurity.com</option>
+            
+            <option value="niebezpiecznik.pl" >niebezpiecznik.pl</option>
+            
+            <option value="securityweek.com" >securityweek.com</option>
+            
+            <option value="sekurak.pl" >sekurak.pl</option>
+            
+            <option value="thedfirreport.com" >thedfirreport.com</option>
+            
+            <option value="therecord.media" >therecord.media</option>
+            
+            <option value="zaufanatrzeciastrona.pl" >zaufanatrzeciastrona.pl</option>
+            
+        </select>
+    </label>
+    <label class="field">
+        <span>Language</span>
+        <select name="lang" id="lang">
+            <option value="">All</option>
+            <option value="pl" >🇵🇱 Polish</option>
+            <option value="en" >English</option>
+        </select>
+    </label>
+    <label class="field">
+        <span>Type</span>
+        <select name="kind" id="kind">
+            <option value="">All</option>
+            <option value="news" >📰 News</option>
+            <option value="social" >🦋 Social</option>
+        </select>
+    </label>
+    <div class="field actions">
+        <button type="submit">Filter</button>
+        <a class="reset" href="" id="reset">Reset</a>
+    </div>
+</form>
+
+<div class="meta-row">
+    <span id="count">Showing <strong>36</strong> of 36 articles</span>
+    <span>Last update: 2026-12-20 18:38</span>
+</div>
+
+<div class="layout">
+    <main class="grid" id="grid">
         
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">securityweek.com</span>
-            <span class="date-text">2026-12-20 11:00</span>
-        </div>
-        <h3>Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm</h3>
-        <p class="summary-text">CISA has added all eight defects to its KEV catalog, urging federal civilian agencies to patch them within three days.
-The post Mitel Details Eight Ex...</p>
-        <a href="https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        <span class="pl-flag" title="Polskie źródło">🇵🇱</span>
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">zaufanatrzeciastrona.pl</span>
-            <span class="date-text">2026-12-19 20:34</span>
-        </div>
-        <h3>Weekendowa Lektura: odcinek 707 [2026-12-19]. Bierzcie i czytajcie</h3>
-        <p class="summary-text">Zapraszamy do nowego wydania Weekendowej Lektury. Znajdziecie w nim kilkadziesiąt linków, które w ostatnich dniach szczególnie przykuły naszą uwagę. N...</p>
-        <a href="https://zaufanatrzeciastrona.pl/post/weekendowa-lektura-odcinek-707-2026-12-19-bierzcie-i-czytajcie/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-<article class="card cow-special-card">
-    <span class="tag" style="background-color: #db2777;">Newest CVEs</span>
-    <img src="cow_sidebar.jpg" alt="Ethical Hacking Cow" style="width: 100%; border-radius: 6px; margin: 10px 0;">
+        <article class="card"
+                 data-source="therecord.media" data-lang="en" data-kind="news"
+                 data-text="senate approves fisa renewal, sending it to trump lawmakers voted 73-25 to reauthorize section 702 of the foreign intelligence surveillance act in a final flurry of legislating before democrats retake...">
+            
+            <div class="card-head">
+                
+                <span class="tag">therecord.media</span>
+                
+                <span class="date-text">2026-12-20 16:43</span>
+            </div>
+            
+            <h3>Senate approves FISA renewal, sending it to Trump</h3>
+            <p class="summary-text">Lawmakers voted 73-25 to reauthorize Section 702 of the Foreign Intelligence Surveillance Act in a final flurry of legislating before Democrats retake...</p>
+            <a href="https://therecord.media/senate-approves-fisa-renewal-sending-it-to-trump" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="therecord.media" data-lang="en" data-kind="news"
+                 data-text="cyber czar nominee in jeopardy as lawmakers adjourn for the year kirsten davies, the nominee to be the new national cyber director, wasn’t taken up by congress — and it’s unclear whether she will be before democrats...">
+            
+            <div class="card-head">
+                
+                <span class="tag">therecord.media</span>
+                
+                <span class="date-text">2026-12-20 16:22</span>
+            </div>
+            
+            <h3>Cyber czar nominee in jeopardy as lawmakers adjourn for the year</h3>
+            <p class="summary-text">Kirsten Davies, the nominee to be the new National Cyber Director, wasn’t taken up by Congress — and it’s unclear whether she will be before Democrats...</p>
+            <a href="https://therecord.media/cyber-czar-nominee-in-jeopardy-as-congress-adjourns" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        <article class="card cow-special-card" data-fixed="1">
+    <span class="tag tag-pink">Newest CVEs</span>
+    <img src="app/static/cow_sidebar.jpg" alt="Ethical Hacking Cow" class="cow-img">
     <h3>CVEs LIST</h3>
     <p class="summary-text">Monitoring threat intelligence and tracking the latest vulnerabilities to secure the digital frontier.</p>
-    <a href="https://www.tenable.com/cve/newest" target="_blank" class="read-more" style="color: #f472b6;">Newest CVEs &rarr;</a>
+    <a href="https://www.tenable.com/cve/newest" target="_blank" rel="noopener noreferrer" class="read-more pink">Newest CVEs &rarr;</a>
 </article>
+        
+        <article class="card"
+                 data-source="bleepingcomputer.com" data-lang="en" data-kind="news"
+                 data-text="hacker sentenced for russian-backed attacks on u.s. energy sector a hacker has been sentenced to 100 months in prison for working with a russian state-sponsored attack group to breach and disrupt systems at oil and g...">
+            
+            <div class="card-head">
+                
+                <span class="tag">bleepingcomputer.com</span>
+                
+                <span class="date-text">2026-12-20 15:26</span>
+            </div>
+            
+            <h3>Hacker sentenced for Russian-backed attacks on U.S. energy sector</h3>
+            <p class="summary-text">A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and g...</p>
+            <a href="https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="securityweek.com" data-lang="en" data-kind="news"
+                 data-text="mitel details eight exploited micollab flaws as cisa sounds alarm cisa has added all eight defects to its kev catalog, urging federal civilian agencies to patch them within three days. the post mitel details eight ex...">
+            
+            <div class="card-head">
+                
+                <span class="tag">securityweek.com</span>
+                
+                <span class="date-text">2026-12-20 11:00</span>
+            </div>
+            
+            <h3>Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm</h3>
+            <p class="summary-text">CISA has added all eight defects to its KEV catalog, urging federal civilian agencies to patch them within three days. The post Mitel Details Eight Ex...</p>
+            <a href="https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="zaufanatrzeciastrona.pl" data-lang="pl" data-kind="news"
+                 data-text="weekendowa lektura: odcinek 707 [2026-12-19]. bierzcie i czytajcie zapraszamy do nowego wydania weekendowej lektury. znajdziecie w nim kilkadziesiąt linków, które w ostatnich dniach szczególnie przykuły naszą uwagę. n...">
+            <span class="pl-flag" title="Polish source">🇵🇱</span>
+            <div class="card-head">
+                
+                <span class="tag">zaufanatrzeciastrona.pl</span>
+                
+                <span class="date-text">2026-12-19 20:34</span>
+            </div>
+            
+            <h3>Weekendowa Lektura: odcinek 707 [2026-12-19]. Bierzcie i czytajcie</h3>
+            <p class="summary-text">Zapraszamy do nowego wydania Weekendowej Lektury. Znajdziecie w nim kilkadziesiąt linków, które w ostatnich dniach szczególnie przykuły naszą uwagę. N...</p>
+            <a href="https://zaufanatrzeciastrona.pl/post/weekendowa-lektura-odcinek-707-2026-12-19-bierzcie-i-czytajcie/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="bleepingcomputer.com" data-lang="en" data-kind="news"
+                 data-text="fake fixes in openai codex, claude code github issues push malware threat actors are replying to github bug reports with tailored fake fixes that trick users into running a powershell command that installs malware. th...">
+            
+            <div class="card-head">
+                
+                <span class="tag">bleepingcomputer.com</span>
+                
+                <span class="date-text">2026-12-19 15:26</span>
+            </div>
+            
+            <h3>Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware</h3>
+            <p class="summary-text">Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. Th...</p>
+            <a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="securityweek.com" data-lang="en" data-kind="news"
+                 data-text="fresh acronis cpanel backup plugin flaws exploited in attacks acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks. the post fresh acronis cpanel...">
+            
+            <div class="card-head">
+                
+                <span class="tag">securityweek.com</span>
+                
+                <span class="date-text">2026-12-19 12:58</span>
+            </div>
+            
+            <h3>Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks</h3>
+            <p class="summary-text">Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks. The post Fresh Acronis cPanel...</p>
+            <a href="https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="sekurak.pl" data-lang="pl" data-kind="news"
+                 data-text="duży wyciek danych finansowych / księgowych z faktura.pl dane z kilkunastu lat (!) serwis faktura.pl poinformował poważnym incydencie bezpieczeństwa: 17 grudnia wykryliśmy i usunęliśmy błąd, który umożliwił nieuprawnionej osobie pobr...">
+            <span class="pl-flag" title="Polish source">🇵🇱</span>
+            <div class="card-head">
+                
+                <span class="tag">sekurak.pl</span>
+                
+                <span class="date-text">2026-12-19 11:40</span>
+            </div>
+            
+            <h3>Duży wyciek danych finansowych / księgowych z faktura.pl Dane z kilkunastu lat (!)</h3>
+            <p class="summary-text">Serwis faktura.pl poinformował poważnym incydencie bezpieczeństwa: 17 grudnia wykryliśmy i usunęliśmy błąd, który umożliwił nieuprawnionej osobie pobr...</p>
+            <a href="https://sekurak.pl/duzy-wyciek-danych-finansowych-ksiegowych-z-faktura-pl-dane-z-kilkunastu-lat/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="feeds.feedburner.com" data-lang="en" data-kind="news"
+                 data-text="google finds new way to trigger critical linux kernel flaw without multipath tcp a critical flaw in the linux kernel&#39;s tcp code has been triggered over a single ordinary tcp connection, in a lab test that google project zero resear...">
+            
+            <div class="card-head">
+                
+                <span class="tag">feeds.feedburner.com</span>
+                
+                <span class="date-text">2026-12-19 07:23</span>
+            </div>
+            
+            <h3>Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP</h3>
+            <p class="summary-text">A critical flaw in the Linux kernel&#39;s TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero resear...</p>
+            <a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="feeds.feedburner.com" data-lang="en" data-kind="news"
+                 data-text="five fake meta muse apps on apple&#39;s app store hijack facebook accounts despite 2fa meta is introducing a new optional feature called interests to its muse artificial intelligence (ai) agent that lets it share users&#39; interests and sho...">
+            
+            <div class="card-head">
+                
+                <span class="tag">feeds.feedburner.com</span>
+                
+                <span class="date-text">2026-12-19 06:57</span>
+            </div>
+            
+            <h3>Five Fake Meta Muse Apps on Apple&#39;s App Store Hijack Facebook Accounts Despite 2FA</h3>
+            <p class="summary-text">Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users&#39; interests and sho...</p>
+            <a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card card-social"
+                 data-source="@securityrss.bsky.social" data-lang="en" data-kind="social"
+                 data-text="iranian government-linked hackers launched an espionage campaign targeting academics and f... iranian government-linked hackers launched an espionage campaign targeting academics and former officials by creating fake cbs news and atlantic council webpages. the campaign, named randapp, aimed to lure victims into installing the dotnetagent backdoor. https://cyberscoop.com/i...">
+            
+            <div class="card-head">
+                
+                <span class="tag tag-social" title="Social media post">🦋 @securityrss.bsky.social</span>
+                
+                <span class="date-text">2026-12-19 02:35</span>
+            </div>
+            
+            <p class="post-text">Iranian government-linked hackers launched an espionage campaign targeting academics and former officials by creating fake CBS News and Atlantic Council webpages. The campaign, named RandApp, aimed to lure victims into installing the DotNetAgent backdoor. https://cyberscoop.com/i...</p>
+            <a href="https://bsky.app/profile/securityrss.bsky.social/post/3n4yhxv66d52z" target="_blank" rel="noopener noreferrer" class="read-more">View post &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card card-social"
+                 data-source="@securityrss.bsky.social" data-lang="en" data-kind="social"
+                 data-text="attackers exploited a critical command injection vulnerability (cve-2026-151754, cvss 9.2)... attackers exploited a critical command injection vulnerability (cve-2026-151754, cvss 9.2) in barracuda email security gateway appliances, allowing root access and log erasure. affected versions are prior to 9.4.0.033. https://thehackernews.com/2026/12/hackers-exploit-critical-ba...">
+            
+            <div class="card-head">
+                
+                <span class="tag tag-social" title="Social media post">🦋 @securityrss.bsky.social</span>
+                
+                <span class="date-text">2026-12-19 00:04</span>
+            </div>
+            
+            <p class="post-text">Attackers exploited a critical command injection vulnerability (CVE-2026-151754, CVSS 9.2) in Barracuda Email Security Gateway appliances, allowing root access and log erasure. Affected versions are prior to 9.4.0.033. https://thehackernews.com/2026/12/hackers-exploit-critical-ba...</p>
+            <a href="https://bsky.app/profile/securityrss.bsky.social/post/3n4y7jex6is2c" target="_blank" rel="noopener noreferrer" class="read-more">View post &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="sekurak.pl" data-lang="pl" data-kind="news"
+                 data-text="włamanie do pepper.pl – wyciekły hasła w formie hashy pepper poinformował właśnie swoich użytkowników: 16 grudnia 2026 r., podczas rutynowego audytu bezpieczeństwa, stwierdziliśmy, że nieuprawniona osoba...">
+            <span class="pl-flag" title="Polish source">🇵🇱</span>
+            <div class="card-head">
+                
+                <span class="tag">sekurak.pl</span>
+                
+                <span class="date-text">2026-12-18 21:54</span>
+            </div>
+            
+            <h3>Włamanie do pepper.pl – wyciekły hasła w formie hashy</h3>
+            <p class="summary-text">Pepper poinformował właśnie swoich użytkowników: 16 grudnia 2026 r., podczas rutynowego audytu bezpieczeństwa, stwierdziliśmy, że nieuprawniona osoba...</p>
+            <a href="https://sekurak.pl/wlamanie-do-pepper-pl-wyciekly-hasla-w-formie-hashy/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="darkreading.com" data-lang="en" data-kind="news"
+                 data-text="hackers hit 2 polish energy companies, cause disruption governments are warning that major attacks on critical infrastructure targets like poland&#39;s will grow more and more common in the ai era.">
+            
+            <div class="card-head">
+                
+                <span class="tag">darkreading.com</span>
+                
+                <span class="date-text">2026-12-18 21:36</span>
+            </div>
+            
+            <h3>Hackers Hit 2 Polish Energy Companies, Cause Disruption</h3>
+            <p class="summary-text">Governments are warning that major attacks on critical infrastructure targets like Poland&#39;s will grow more and more common in the AI era.</p>
+            <a href="https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="citizenlab.ca" data-lang="en" data-kind="news"
+                 data-text="the citizen lab at 25: impact report this report highlights key milestones that have defined the citizen lab’s journey since 2001. it tells the story of a rapidly changing digital world a...">
+            
+            <div class="card-head">
+                
+                <span class="tag">citizenlab.ca</span>
+                
+                <span class="date-text">2026-12-18 21:14</span>
+            </div>
+            
+            <h3>The Citizen Lab at 25: Impact Report</h3>
+            <p class="summary-text">This report highlights key milestones that have defined the Citizen Lab’s journey since 2001. It tells the story of a rapidly changing digital world a...</p>
+            <a href="https://citizenlab.ca/cl-25-impact-report/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="darkreading.com" data-lang="en" data-kind="news"
+                 data-text="how cisos are compressing post-quantum migration plans recent warnings about cryptographic weaknesses have security leaders accelerating their post-quantum cryptography migration plans, but moving faster w...">
+            
+            <div class="card-head">
+                
+                <span class="tag">darkreading.com</span>
+                
+                <span class="date-text">2026-12-18 20:11</span>
+            </div>
+            
+            <h3>How CISOs Are Compressing Post-Quantum Migration Plans</h3>
+            <p class="summary-text">Recent warnings about cryptographic weaknesses have security leaders accelerating their post-quantum cryptography migration plans, but moving faster w...</p>
+            <a href="https://www.darkreading.com/cybersecurity-operations/how-ciso-compressing-post-quantum-migration-plans" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="cyberscoop.com" data-lang="en" data-kind="news"
+                 data-text="microsoft joins tech industry push for faster post-quantum encryption adoption citing an ai-accelerated threat landscape, microsoft moves up its migration deadline to the end of 2027 and joins a linux foundation alliance to stand...">
+            
+            <div class="card-head">
+                
+                <span class="tag">cyberscoop.com</span>
+                
+                <span class="date-text">2026-12-18 17:00</span>
+            </div>
+            
+            <h3>Microsoft joins tech industry push for faster post-quantum encryption adoption</h3>
+            <p class="summary-text">Citing an AI-accelerated threat landscape, Microsoft moves up its migration deadline to the end of 2027 and joins a Linux Foundation alliance to stand...</p>
+            <a href="https://cyberscoop.com/microsoft-accelerates-post-quantum-cryptography-2027-linux-foundation/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="cert.pl" data-lang="pl" data-kind="news"
+                 data-text="podatność w oprogramowaniu perfex crm w oprogramowaniu perfex crm wykryto podatność typu deserialization of untrusted data umożliwiającą zdalne wykonanie kodu (cve-2026-132058).">
+            <span class="pl-flag" title="Polish source">🇵🇱</span>
+            <div class="card-head">
+                
+                <span class="tag">cert.pl</span>
+                
+                <span class="date-text">2026-12-18 13:55</span>
+            </div>
+            
+            <h3>Podatność w oprogramowaniu Perfex CRM</h3>
+            <p class="summary-text">W oprogramowaniu Perfex CRM wykryto podatność typu Deserialization of Untrusted Data umożliwiającą zdalne wykonanie kodu (CVE-2026-132058).</p>
+            <a href="https://cert.pl/posts/2026/12/CVE-2026-132058/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="forensicfocus.com" data-lang="en" data-kind="news"
+                 data-text="s21 automatex – save time with repeatable x-ways workflows spend less time setting up x-ways and more time examining evidence with s21 automatex, delivering consistent, automated forensic workflows from eviden...">
+            
+            <div class="card-head">
+                
+                <span class="tag">forensicfocus.com</span>
+                
+                <span class="date-text">2026-12-18 11:18</span>
+            </div>
+            
+            <h3>S21 AutomateX – Save Time with Repeatable X-Ways Workflows</h3>
+            <p class="summary-text">Spend less time setting up X-Ways and more time examining evidence with S21 AutomateX, delivering consistent, automated forensic workflows from eviden...</p>
+            <a href="https://www.forensicfocus.com/articles/s21-automatex-save-time-with-repeatable-x-ways-workflows/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="forensicfocus.com" data-lang="en" data-kind="news"
+                 data-text="forensic focus digest, 18 dec 2026 discover what’s new on forensic focus: explore s21 cctv for tracking people and vehicles, learn how amped software applies forensic techniques to dete...">
+            
+            <div class="card-head">
+                
+                <span class="tag">forensicfocus.com</span>
+                
+                <span class="date-text">2026-12-18 10:19</span>
+            </div>
+            
+            <h3>Forensic Focus Digest, 18 Dec 2026</h3>
+            <p class="summary-text">Discover what’s new on Forensic Focus: explore S21 CCTV for tracking people and vehicles, learn how Amped Software applies forensic techniques to dete...</p>
+            <a href="https://www.forensicfocus.com/news/forensic-focus-digest-18-dec-2026/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="cert.pl" data-lang="pl" data-kind="news"
+                 data-text="podatności w oprogramowaniu sinocare ican i3 cgm w oprogramowaniu sinocare ican i3 cgm wykryto 4 podatności różnego typu (od cve-2026-154243 do cve-2026-154246)">
+            <span class="pl-flag" title="Polish source">🇵🇱</span>
+            <div class="card-head">
+                
+                <span class="tag">cert.pl</span>
+                
+                <span class="date-text">2026-12-18 09:55</span>
+            </div>
+            
+            <h3>Podatności w oprogramowaniu Sinocare iCan i3 CGM</h3>
+            <p class="summary-text">W oprogramowaniu Sinocare iCan i3 CGM wykryto 4 podatności różnego typu (od CVE-2026-154243 do CVE-2026-154246)</p>
+            <a href="https://cert.pl/posts/2026/12/CVE-2026-154243/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card card-social"
+                 data-source="@sansisc.bsky.social" data-lang="en" data-kind="social"
+                 data-text="mcp scans and ai-named ssh logins; php security update; exploited barracuda esg flaw (dec... mcp scans and ai-named ssh logins; php security update; exploited barracuda esg flaw (dec 18 2026) https://isc.sans.edu/podcastdetail/10224">
+            
+            <div class="card-head">
+                
+                <span class="tag tag-social" title="Social media post">🦋 @sansisc.bsky.social</span>
+                
+                <span class="date-text">2026-12-18 03:06</span>
+            </div>
+            
+            <p class="post-text">MCP Scans and AI-Named SSH Logins; PHP Security Update; Exploited Barracuda ESG Flaw (Dec 18 2026) https://isc.sans.edu/podcastdetail/10224</p>
+            <a href="https://bsky.app/profile/sansisc.bsky.social/post/3n4vz7d22yd2x" target="_blank" rel="noopener noreferrer" class="read-more">View post &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card card-social"
+                 data-source="@sansisc.bsky.social" data-lang="en" data-kind="social"
+                 data-text="proactive leadership communication as part of incident management https://isc.sans.edu/dia... proactive leadership communication as part of incident management https://isc.sans.edu/diary/33636">
+            
+            <div class="card-head">
+                
+                <span class="tag tag-social" title="Social media post">🦋 @sansisc.bsky.social</span>
+                
+                <span class="date-text">2026-12-18 01:05</span>
+            </div>
+            
+            <p class="post-text">Proactive Leadership Communication as Part of Incident Management https://isc.sans.edu/diary/33636</p>
+            <a href="https://bsky.app/profile/sansisc.bsky.social/post/3n4vshmrmc32f" target="_blank" rel="noopener noreferrer" class="read-more">View post &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="cyberscoop.com" data-lang="en" data-kind="news"
+                 data-text="russian man gets 100 months in prison for role in oil and gas hacking conspiracy a 31-year-old russian man was sentenced to 100 months in prison for conspiring with a russian government-sponsored hacking group to attack oil and gas...">
+            
+            <div class="card-head">
+                
+                <span class="tag">cyberscoop.com</span>
+                
+                <span class="date-text">2026-12-17 23:20</span>
+            </div>
+            
+            <h3>Russian man gets 100 months in prison for role in oil and gas hacking conspiracy</h3>
+            <p class="summary-text">A 31-year-old Russian man was sentenced to 100 months in prison for conspiring with a Russian government-sponsored hacking group to attack oil and gas...</p>
+            <a href="https://cyberscoop.com/russian-access-broker-artem-revenskii-100-months-prison-sector16-scada/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="bellingcat.com" data-lang="en" data-kind="news"
+                 data-text="ukrainian ‘intelligence operatives’ pictured on drc frontline in photo shared by former spy chief this article is the result of a collaboration with jeune afrique. you can find their corresponding piece here. livio spaini, nicole kies, mathis noize...">
+            
+            <div class="card-head">
+                
+                <span class="tag">bellingcat.com</span>
+                
+                <span class="date-text">2026-12-16 15:53</span>
+            </div>
+            
+            <h3>Ukrainian ‘Intelligence Operatives’ Pictured on DRC Frontline in Photo Shared by Former Spy Chief</h3>
+            <p class="summary-text">This article is the result of a collaboration with Jeune Afrique. You can find their corresponding piece here. Livio Spaini, Nicole Kies, Mathis Noize...</p>
+            <a href="https://www.bellingcat.com/news/2026/12/16/ukrainian-intelligence-operatives-pictured-on-drc-frontline-in-photo-shared-by-former-spy-chief/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="krebsonsecurity.com" data-lang="en" data-kind="news"
+                 data-text="ai attack tools are making margin calls on tech debt the recent proliferation of easy to use ai-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate amer...">
+            
+            <div class="card-head">
+                
+                <span class="tag">krebsonsecurity.com</span>
+                
+                <span class="date-text">2026-12-16 03:00</span>
+            </div>
+            
+            <h3>AI Attack Tools are Making Margin Calls on Tech Debt</h3>
+            <p class="summary-text">The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate Amer...</p>
+            <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="citizenlab.ca" data-lang="en" data-kind="news"
+                 data-text="john scott-railton testifies before the european parliament senior researcher john scott-railton testified before the european parliament special committee on the european democracy shield on december 7. in his...">
+            
+            <div class="card-head">
+                
+                <span class="tag">citizenlab.ca</span>
+                
+                <span class="date-text">2026-12-14 17:12</span>
+            </div>
+            
+            <h3>John Scott-Railton Testifies Before the European Parliament</h3>
+            <p class="summary-text">Senior researcher John Scott-Railton testified before the European Parliament Special Committee on the European Democracy Shield on December 7. In his...</p>
+            <a href="https://citizenlab.ca/john-scott-railton-testifies-before-the-european-parliament/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="zaufanatrzeciastrona.pl" data-lang="pl" data-kind="news"
+                 data-text="weekendowa lektura: odcinek 706 [2026-12-11]. bierzcie i czytajcie zapraszamy do nowego wydania weekendowej lektury. staraliśmy się, aby zebrane przez nas linki były ciekawe i różnorodne oraz dotyczyły spraw istotnych...">
+            <span class="pl-flag" title="Polish source">🇵🇱</span>
+            <div class="card-head">
+                
+                <span class="tag">zaufanatrzeciastrona.pl</span>
+                
+                <span class="date-text">2026-12-11 22:40</span>
+            </div>
+            
+            <h3>Weekendowa Lektura: odcinek 706 [2026-12-11]. Bierzcie i czytajcie</h3>
+            <p class="summary-text">Zapraszamy do nowego wydania Weekendowej Lektury. Staraliśmy się, aby zebrane przez nas linki były ciekawe i różnorodne oraz dotyczyły spraw istotnych...</p>
+            <a href="https://zaufanatrzeciastrona.pl/post/weekendowa-lektura-odcinek-706-2026-12-11-bierzcie-i-czytajcie/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="krebsonsecurity.com" data-lang="en" data-kind="news"
+                 data-text="sanctioned exchange cryptomus rebrands, embraces botnet model cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the united kingdom for processing billions of dollars in transactions...">
+            
+            <div class="card-head">
+                
+                <span class="tag">krebsonsecurity.com</span>
+                
+                <span class="date-text">2026-12-11 13:07</span>
+            </div>
+            
+            <h3>Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model</h3>
+            <p class="summary-text">Cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions...</p>
+            <a href="https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="niebezpiecznik.pl" data-lang="pl" data-kind="news"
+                 data-text="30 mln zł kary dla alab za wyciek z 2023 r. spółka się odwoła to rekordowa kara nałożona w polsce za naruszenie ochrony danych osobowych. zdaniem uodo była konieczna ze względu na “skalę zaniechań” administratora...">
+            <span class="pl-flag" title="Polish source">🇵🇱</span>
+            <div class="card-head">
+                
+                <span class="tag">niebezpiecznik.pl</span>
+                
+                <span class="date-text">2026-12-11 10:10</span>
+            </div>
+            
+            <h3>30 mln zł kary dla ALAB za wyciek z 2023 r. Spółka się odwoła</h3>
+            <p class="summary-text">To rekordowa kara nałożona w Polsce za naruszenie ochrony danych osobowych. Zdaniem UODO była konieczna ze względu na “skalę zaniechań” administratora...</p>
+            <a href="https://niebezpiecznik.pl/post/niemal-30-mln-zl-kary-dla-alab-za-wyciek-sprzed-trzech-lat/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="niebezpiecznik.pl" data-lang="pl" data-kind="news"
+                 data-text="białoruskie grupy apt przechodzą od wywiadu do sabotażu – raport eset białoruska grupa frostyneighbor zaatakowała dużą firmę transportową i postanowiła wyczyścić jej dyski. to pierwszy raz, kiedy cyberprzestępcy powiązan...">
+            <span class="pl-flag" title="Polish source">🇵🇱</span>
+            <div class="card-head">
+                
+                <span class="tag">niebezpiecznik.pl</span>
+                
+                <span class="date-text">2026-12-10 10:00</span>
+            </div>
+            
+            <h3>Białoruskie grupy APT przechodzą od wywiadu do sabotażu – raport ESET</h3>
+            <p class="summary-text">Białoruska grupa FrostyNeighbor zaatakowała dużą firmę transportową i postanowiła wyczyścić jej dyski. To pierwszy raz, kiedy cyberprzestępcy powiązan...</p>
+            <a href="https://niebezpiecznik.pl/post/bialoruskie-grupy-apt-przechodza-od-wywiadu-do-sabotazu-raport-eset/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card card-social"
+                 data-source="@shadowserver.bsky.social" data-lang="en" data-kind="social"
+                 data-text="we are also scanning &amp; reporting out microsoft exchange cve-2026-145693 vulnerable instanc... we are also scanning &amp; reporting out microsoft exchange cve-2026-145693 vulnerable instances in our vulnerable exchange server report: https://www.shadowserver.org/what-we-do/network-reporting/vulnerable-exchange-server-report/ 34,836 vulnerable instances found on 2026-12-08 in o...">
+            
+            <div class="card-head">
+                
+                <span class="tag tag-social" title="Social media post">🦋 @shadowserver.bsky.social</span>
+                
+                <span class="date-text">2026-12-09 18:40</span>
+            </div>
+            
+            <p class="post-text">We are also scanning &amp; reporting out Microsoft Exchange CVE-2026-145693 vulnerable instances in our Vulnerable Exchange Server report: https://www.shadowserver.org/what-we-do/network-reporting/vulnerable-exchange-server-report/ 34,836 vulnerable instances found on 2026-12-08 in o...</p>
+            <a href="https://bsky.app/profile/shadowserver.bsky.social/post/3n4az6yumus2m" target="_blank" rel="noopener noreferrer" class="read-more">View post &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card card-social"
+                 data-source="@shadowserver.bsky.social" data-lang="en" data-kind="social"
+                 data-text="alert: we are seeing large scale exploitation attempts of cve-2026-142748 .net rce! this i... alert: we are seeing large scale exploitation attempts of cve-2026-142748 .net rce! this includes payloads being dropped. patch/mitigate your iis instances now or take them offline! ms advisory: https://msrc.microsoft.com/update-guide/vulnerability/cve-2026-142748">
+            
+            <div class="card-head">
+                
+                <span class="tag tag-social" title="Social media post">🦋 @shadowserver.bsky.social</span>
+                
+                <span class="date-text">2026-12-09 14:31</span>
+            </div>
+            
+            <p class="post-text">ALERT: We are seeing large scale exploitation attempts of CVE-2026-142748 .net RCE! This includes payloads being dropped. Patch/mitigate your IIS instances now or take them offline! MS Advisory: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748</p>
+            <a href="https://bsky.app/profile/shadowserver.bsky.social/post/3n4albs4h5c2d" target="_blank" rel="noopener noreferrer" class="read-more">View post &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="bellingcat.com" data-lang="en" data-kind="news"
+                 data-text="beyond nitazenes: a new generation of deadly synthetic opioids emerges this article was co-published with the us nonprofit newsroom 100 days in appalachia. the last day of frank catone’s life seemed like an ordinary one....">
+            
+            <div class="card-head">
+                
+                <span class="tag">bellingcat.com</span>
+                
+                <span class="date-text">2026-12-05 15:58</span>
+            </div>
+            
+            <h3>Beyond Nitazenes: A New Generation of Deadly Synthetic Opioids Emerges</h3>
+            <p class="summary-text">This article was co-published with the US nonprofit newsroom 100 Days in Appalachia. The last day of Frank Catone’s life seemed like an ordinary one....</p>
+            <a href="https://www.bellingcat.com/news/2026/12/05/beyond-nitazenes-a-new-generation-of-deadly-synthetic-opioids-emerges/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="thedfirreport.com" data-lang="en" data-kind="news"
+                 data-text="bengalseo part 1: anatomy of the operation key takeaways the dfir report offerings check out our products here and our services here. want a demo, more information on our services, pricing or j...">
+            
+            <div class="card-head">
+                
+                <span class="tag">thedfirreport.com</span>
+                
+                <span class="date-text">2026-08-24 14:28</span>
+            </div>
+            
+            <h3>BengalSEO Part 1: Anatomy of the Operation</h3>
+            <p class="summary-text">Key Takeaways The DFIR Report Offerings Check out our Products here and our Services here. Want a demo, more information on our services, pricing or j...</p>
+            <a href="https://thedfirreport.com/2026/08/24/bengalseo-part-1-anatomy-of-the-operation/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        <article class="card"
+                 data-source="thedfirreport.com" data-lang="en" data-kind="news"
+                 data-text="from bing search to ransomware: bumblebee and adaptixc2 deliver akira key takeaways this case was first reported to customers in a threat brief released in july 2025 and in a public flash alert in august 2025 in partners...">
+            
+            <div class="card-head">
+                
+                <span class="tag">thedfirreport.com</span>
+                
+                <span class="date-text">2026-06-29 13:07</span>
+            </div>
+            
+            <h3>From Bing Search to Ransomware: Bumblebee and AdaptixC2 Deliver Akira</h3>
+            <p class="summary-text">Key Takeaways This case was first reported to customers in a threat brief released in July 2025 and in a public flash alert in August 2025 in partners...</p>
+            <a href="https://thedfirreport.com/2026/06/29/from-bing-search-to-ransomware-bumblebee-and-adaptixc2-deliver-akira-3/" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            
+        </article>
+        
+        
+        
+        <p class="empty" id="empty-js" hidden>No articles match your filters.</p>
+    </main>
 
-    <article class="card">
+    <aside class="sidebar">
+        <section class="panel">
+            <h2>Articles per source</h2>
+            
+            <ul class="stats">
+                
+                <li>
+                    <span class="stat-name">therecord.media</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">bleepingcomputer.com</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">securityweek.com</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">zaufanatrzeciastrona.pl</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">sekurak.pl</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">feeds.feedburner.com</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">@securityrss.bsky.social</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">darkreading.com</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">citizenlab.ca</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">cyberscoop.com</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">cert.pl</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">forensicfocus.com</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">@sansisc.bsky.social</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">bellingcat.com</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">krebsonsecurity.com</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">niebezpiecznik.pl</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">@shadowserver.bsky.social</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+                <li>
+                    <span class="stat-name">thedfirreport.com</span>
+                    <span class="stat-bar"><span style="width: 100%"></span></span>
+                    <span class="stat-n">2</span>
+                </li>
+                
+            </ul>
+        </section>
         
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">securityweek.com</span>
-            <span class="date-text">2026-12-19 12:58</span>
-        </div>
-        <h3>Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks</h3>
-        <p class="summary-text">Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks.
-The post Fresh Acronis cPanel ...</p>
-        <a href="https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        <span class="pl-flag" title="Polskie źródło">🇵🇱</span>
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">sekurak.pl</span>
-            <span class="date-text">2026-12-19 11:40</span>
-        </div>
-        <h3>Duży wyciek danych finansowych / księgowych z faktura.pl Dane z kilkunastu lat (!)</h3>
-        <p class="summary-text">Serwis faktura.pl poinformował poważnym incydencie bezpieczeństwa: 17 grudnia wykryliśmy i usunęliśmy błąd, który umożliwił nieuprawnionej osobie pobr...</p>
-        <a href="https://sekurak.pl/duzy-wyciek-danych-finansowych-ksiegowych-z-faktura-pl-dane-z-kilkunastu-lat/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">feeds.feedburner.com</span>
-            <span class="date-text">2026-12-19 07:23</span>
-        </div>
-        <h3>Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP</h3>
-        <p class="summary-text">A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero resear...</p>
-        <a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">feeds.feedburner.com</span>
-            <span class="date-text">2026-12-19 06:57</span>
-        </div>
-        <h3>Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA</h3>
-        <p class="summary-text">Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and sho...</p>
-        <a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        <span class="pl-flag" title="Polskie źródło">🇵🇱</span>
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">sekurak.pl</span>
-            <span class="date-text">2026-12-18 21:54</span>
-        </div>
-        <h3>Włamanie do pepper.pl – wyciekły hasła w formie hashy</h3>
-        <p class="summary-text">Pepper poinformował właśnie swoich użytkowników: 16 grudnia 2026 r., podczas rutynowego audytu bezpieczeństwa, stwierdziliśmy, że nieuprawniona osoba ...</p>
-        <a href="https://sekurak.pl/wlamanie-do-pepper-pl-wyciekly-hasla-w-formie-hashy/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">darkreading.com</span>
-            <span class="date-text">2026-12-18 21:36</span>
-        </div>
-        <h3>Hackers Hit 2 Polish Energy Companies, Cause Disruption</h3>
-        <p class="summary-text">Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era.</p>
-        <a href="https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">citizenlab.ca</span>
-            <span class="date-text">2026-12-18 21:14</span>
-        </div>
-        <h3>The Citizen Lab at 25: Impact Report</h3>
-        <p class="summary-text">This report highlights key milestones that have defined the Citizen Lab’s journey since 2001. It tells the story of a rapidly changing digital world a...</p>
-        <a href="https://citizenlab.ca/cl-25-impact-report/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">darkreading.com</span>
-            <span class="date-text">2026-12-18 18:38</span>
-        </div>
-        <h3>Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack</h3>
-        <p class="summary-text">Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vu...</p>
-        <a href="https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">therecord.media</span>
-            <span class="date-text">2026-12-18 18:32</span>
-        </div>
-        <h3>Italy passes social media bill for young teens, joining wave of countries banning access</h3>
-        <p class="summary-text">Italy's proposed law for social media use by children sets the bar at 13 years or younger. It would join Turkey, Australia, Indonesia and Malaysia in ...</p>
-        <a href="https://therecord.media/italy-social-media-ban-children" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">cyberscoop.com</span>
-            <span class="date-text">2026-12-18 17:00</span>
-        </div>
-        <h3>Microsoft joins tech industry push for faster post-quantum encryption adoption</h3>
-        <p class="summary-text">Citing an AI-accelerated threat landscape, Microsoft moves up its migration deadline to the end of 2027 and joins a Linux Foundation alliance to stand...</p>
-        <a href="https://cyberscoop.com/microsoft-accelerates-post-quantum-cryptography-2027-linux-foundation/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">therecord.media</span>
-            <span class="date-text">2026-12-18 15:22</span>
-        </div>
-        <h3>British tax agency was hacked and never told 8.5 million people their data was stolen</h3>
-        <p class="summary-text">The Information Commission, Britain’s data protection watchdog, reprimanded HMRC on Friday over its failure to patch CVE-2017-10271 — an “easily explo...</p>
-        <a href="https://therecord.media/british-tax-agency-hacked-and-never-told-victims" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        <span class="pl-flag" title="Polskie źródło">🇵🇱</span>
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">cert.pl</span>
-            <span class="date-text">2026-12-18 13:55</span>
-        </div>
-        <h3>Podatność w oprogramowaniu Perfex CRM</h3>
-        <p class="summary-text">W oprogramowaniu Perfex CRM wykryto podatność typu Deserialization of Untrusted Data umożliwiającą zdalne wykonanie kodu (CVE-2026-132058).</p>
-        <a href="https://cert.pl/posts/2026/12/CVE-2026-132058/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        <span class="pl-flag" title="Polskie źródło">🇵🇱</span>
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">cert.pl</span>
-            <span class="date-text">2026-12-18 09:55</span>
-        </div>
-        <h3>Podatności w oprogramowaniu Sinocare iCan i3 CGM</h3>
-        <p class="summary-text">W oprogramowaniu Sinocare iCan i3 CGM wykryto 4 podatności różnego typu (od CVE-2026-154243 do CVE-2026-154246)</p>
-        <a href="https://cert.pl/posts/2026/12/CVE-2026-154243/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">cyberscoop.com</span>
-            <span class="date-text">2026-12-17 23:20</span>
-        </div>
-        <h3>Russian man gets 100 months in prison for role in oil and gas hacking conspiracy</h3>
-        <p class="summary-text">A 31-year-old Russian man was sentenced to 100 months in prison for conspiring with a Russian government-sponsored hacking group to attack oil and gas...</p>
-        <a href="https://cyberscoop.com/russian-access-broker-artem-revenskii-100-months-prison-sector16-scada/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">bellingcat.com</span>
-            <span class="date-text">2026-12-16 15:53</span>
-        </div>
-        <h3>Ukrainian ‘Intelligence Operatives’ Pictured on DRC Frontline in Photo Shared by Former Spy Chief</h3>
-        <p class="summary-text">This article is the result of a collaboration with Jeune Afrique. You can find their corresponding piece here. Livio Spaini, Nicole Kies, Mathis Noize...</p>
-        <a href="https://www.bellingcat.com/news/2026/12/16/ukrainian-intelligence-operatives-pictured-on-drc-frontline-in-photo-shared-by-former-spy-chief/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">krebsonsecurity.com</span>
-            <span class="date-text">2026-12-16 03:00</span>
-        </div>
-        <h3>AI Attack Tools are Making Margin Calls on Tech Debt</h3>
-        <p class="summary-text">The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate Amer...</p>
-        <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">citizenlab.ca</span>
-            <span class="date-text">2026-12-14 17:12</span>
-        </div>
-        <h3>John Scott-Railton Testifies Before the European Parliament</h3>
-        <p class="summary-text">Senior researcher John Scott-Railton testified before the European Parliament Special Committee on the European Democracy Shield on December 7. In his...</p>
-        <a href="https://citizenlab.ca/john-scott-railton-testifies-before-the-european-parliament/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        <span class="pl-flag" title="Polskie źródło">🇵🇱</span>
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">zaufanatrzeciastrona.pl</span>
-            <span class="date-text">2026-12-11 22:40</span>
-        </div>
-        <h3>Weekendowa Lektura: odcinek 706 [2026-12-11]. Bierzcie i czytajcie</h3>
-        <p class="summary-text">Zapraszamy do nowego wydania Weekendowej Lektury. Staraliśmy się, aby zebrane przez nas linki były ciekawe i różnorodne oraz dotyczyły spraw istotnych...</p>
-        <a href="https://zaufanatrzeciastrona.pl/post/weekendowa-lektura-odcinek-706-2026-12-11-bierzcie-i-czytajcie/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">krebsonsecurity.com</span>
-            <span class="date-text">2026-12-11 13:07</span>
-        </div>
-        <h3>Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model</h3>
-        <p class="summary-text">Cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions ...</p>
-        <a href="https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        <span class="pl-flag" title="Polskie źródło">🇵🇱</span>
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">niebezpiecznik.pl</span>
-            <span class="date-text">2026-12-11 10:10</span>
-        </div>
-        <h3>30 mln zł kary dla ALAB za wyciek z 2023 r. Spółka się odwoła</h3>
-        <p class="summary-text">To rekordowa kara nałożona w Polsce za naruszenie ochrony danych osobowych. Zdaniem UODO była konieczna ze względu na &#8220;skalę zaniechań&#8221; ad...</p>
-        <a href="https://niebezpiecznik.pl/post/niemal-30-mln-zl-kary-dla-alab-za-wyciek-sprzed-trzech-lat/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        <span class="pl-flag" title="Polskie źródło">🇵🇱</span>
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">niebezpiecznik.pl</span>
-            <span class="date-text">2026-12-10 10:00</span>
-        </div>
-        <h3>Białoruskie grupy APT przechodzą od wywiadu do sabotażu &#8211; raport ESET</h3>
-        <p class="summary-text">Białoruska grupa FrostyNeighbor zaatakowała dużą firmę transportową i postanowiła wyczyścić jej dyski. To pierwszy raz, kiedy cyberprzestępcy powiązan...</p>
-        <a href="https://niebezpiecznik.pl/post/bialoruskie-grupy-apt-przechodza-od-wywiadu-do-sabotazu-raport-eset/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">bellingcat.com</span>
-            <span class="date-text">2026-12-05 15:58</span>
-        </div>
-        <h3>Beyond Nitazenes: A New Generation of Deadly Synthetic Opioids Emerges</h3>
-        <p class="summary-text">This article was co-published with the US nonprofit newsroom 100 Days in Appalachia. The last day of Frank Catone&#8217;s life seemed like an ordinary...</p>
-        <a href="https://www.bellingcat.com/news/2026/12/05/beyond-nitazenes-a-new-generation-of-deadly-synthetic-opioids-emerges/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">thedfirreport.com</span>
-            <span class="date-text">2026-08-24 14:28</span>
-        </div>
-        <h3>BengalSEO Part 1: Anatomy of the Operation</h3>
-        <p class="summary-text">Key Takeaways The DFIR Report Offerings Check out our Products here and our Services here. Want a demo, more information on our services, pricing or j...</p>
-        <a href="https://thedfirreport.com/2026/08/24/bengalseo-part-1-anatomy-of-the-operation/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-    <article class="card">
-        
-        <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <span class="tag" style="margin-bottom: 0;">thedfirreport.com</span>
-            <span class="date-text">2026-06-29 13:07</span>
-        </div>
-        <h3>From Bing Search to Ransomware: Bumblebee and AdaptixC2 Deliver Akira</h3>
-        <p class="summary-text">Key Takeaways This case was first reported to customers in a threat brief released in July 2025 and in a public flash alert in August 2025 in partners...</p>
-        <a href="https://thedfirreport.com/2026/06/29/from-bing-search-to-ransomware-bumblebee-and-adaptixc2-deliver-akira-3/" target="_blank" class="read-more">Read more &rarr;</a>
-    </article>
-    
-        </div>
+    </aside>
+</div>
+
+
+        <footer class="site-footer">
+            <span>Cyber Pulse v2.1.0</span>
+            <span>Author: <a href="https://github.com/bettybu" target="_blank" rel="noopener noreferrer">@bettybu</a></span>
+            <span><a href="https://github.com/bettybu/cyber_pulse" target="_blank" rel="noopener noreferrer">Source code</a></span>
+            <span class="muted">Demo &amp; educational project</span>
+        </footer>
     </div>
+    <script src="app/static/app.js"></script>
 </body>
 </html>
