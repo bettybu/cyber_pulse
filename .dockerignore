@@ -1,0 +1,25 @@
+# Do obrazu trafia tylko to, czego aplikacja potrzebuje do działania.
+.git
+.github
+.gitignore
+.dockerignore
+Dockerfile
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.venv
+venv
+env
+.env
+.env.*
+tests
+docs
+index.html
+make_site.py
+pytest.ini
+requirements-dev.txt
+README.md
+*.log
+.vscode
+.idea
+.DS_Store
