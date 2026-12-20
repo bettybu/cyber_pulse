@@ -99,7 +99,7 @@ Aplikacja działa pod adresem http://127.0.0.1:5000.
 ### Budowanie obrazu
 
 ```bash
-docker build -t zbea-app:v1 .
+docker build -t cyber-pulse:v1 .
 docker images
 ```
 
@@ -107,17 +107,17 @@ docker images
 
 ```bash
 # uruchomienie (aplikacja w kontenerze nasłuchuje na porcie 5000)
-docker run -d --name zbea-app -p 127.0.0.1:8080:5000 zbea-app:v1
+docker run -d --name cyber-pulse -p 127.0.0.1:8080:5000 cyber-pulse:v1
 # wariant z danymi demo:
-# docker run -d --name zbea-app -e NEWS_MODE=demo -p 127.0.0.1:8080:5000 zbea-app:v1
+# docker run -d --name cyber-pulse -e NEWS_MODE=demo -p 127.0.0.1:8080:5000 cyber-pulse:v1
 
 docker ps                    # lista kontenerów (kolumna STATUS pokazuje też healthcheck)
-docker logs zbea-app         # logi aplikacji
+docker logs cyber-pulse         # logi aplikacji
 docker stats --no-stream     # zużycie CPU i pamięci
-docker inspect zbea-app      # szczegóły konfiguracji
+docker inspect cyber-pulse      # szczegóły konfiguracji
 
-docker stop zbea-app         # zatrzymanie
-docker rm zbea-app           # usunięcie kontenera
+docker stop cyber-pulse         # zatrzymanie
+docker rm cyber-pulse           # usunięcie kontenera
 ```
 
 Adres aplikacji: http://localhost:8080
