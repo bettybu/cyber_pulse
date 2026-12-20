@@ -1,7 +1,7 @@
 name: Update OSINT News Daily
 
 on:
-  workflow_dispatch: 
+  workflow_dispatch:
   schedule:
     - cron: '7 6 * * *'
 
@@ -18,11 +18,11 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
 
       - name: Install dependencies
         run: |
-          pip install feedparser requests
+          pip install -r requirements.txt
 
       - name: Run Python script to generate site
         run: |

@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Minimalne uprawnienia: workflow tylko czyta kod.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run automated tests
+        run: pytest
+
+  docker:
+    name: Docker build & smoke test
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t cyber-pulse:ci .
+
+      - name: Run container (demo data, no network dependency)
+        run: |
+          docker run -d --name cyber-pulse -e NEWS_MODE=demo \
+            -p 127.0.0.1:8080:5000 cyber-pulse:ci
+
+      - name: Check application availability with curl
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/health; then
+              echo; echo "Health check OK"; break
+            fi
+            echo "Waiting for the app... ($i)"; sleep 2
+          done
+          curl -fsS http://127.0.0.1:8080/health | grep -q '"status":"ok"'
+          curl -fsS http://127.0.0.1:8080/ | grep -q "Cyber Pulse"
+          curl -fsS "http://127.0.0.1:8080/api/news?lang=pl" | grep -q '"count"'
+
+      - name: Show container logs and resources
+        if: always()
+        run: |
+          docker ps -a
+          docker logs cyber-pulse || true
+          docker stats --no-stream cyber-pulse || true
+          docker images cyber-pulse
+
+      - name: Write summary
+        if: always()
+        run: |
+          {
+            echo "## Cyber Pulse CI result"
+            echo ""
+            echo "| Step | Result |"
+            echo "|---|---|"
+            echo "| Unit tests | ✅ passed (job \`test\`) |"
+            echo "| Docker image | \`cyber-pulse:ci\` |"
+            echo "| /health | \`$(curl -s http://127.0.0.1:8080/health || echo unavailable)\` |"
+            echo "| Job status | ${{ job.status }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stop and remove container
+        if: always()
+        run: docker rm -f cyber-pulse || true
