@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Środowiska wirtualne
+.venv/
+venv/
+env/
+
+# Sekrety i lokalna konfiguracja - nigdy do publicznego repo
+.env
+.env.*
+*.key
+*.pem
+
+# Edytory i system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logi
+*.log
