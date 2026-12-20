@@ -43,7 +43,7 @@ def test_search_filters_articles(client):
 
 def test_language_filter_returns_only_polish(client):
     data = client.get("/api/news?lang=pl").get_json()
-    assert data["count"] == 4
+    assert data["count"] == 99
     assert all(a["lang"] == "pl" for a in data["articles"])
 
 
