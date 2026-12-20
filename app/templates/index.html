@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="toolbar" id="filters" method="get" action="">
+    <label class="field field-grow">
+        <span>Search</span>
+        <input type="search" name="q" id="q" value="{{ params.q }}" maxlength="100"
+               placeholder="e.g. ransomware, phishing, CVE…" autocomplete="off">
+    </label>
+    <label class="field">
+        <span>Source</span>
+        <select name="source" id="source">
+            <option value="">All sources</option>
+            {% for s in sources %}
+            <option value="{{ s }}" {% if s == params.source %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label class="field">
+        <span>Language</span>
+        <select name="lang" id="lang">
+            <option value="">All</option>
+            <option value="pl" {% if params.lang == 'pl' %}selected{% endif %}>🇵🇱 Polish</option>
+            <option value="en" {% if params.lang == 'en' %}selected{% endif %}>English</option>
+        </select>
+    </label>
+    <label class="field">
+        <span>Type</span>
+        <select name="kind" id="kind">
+            <option value="">All</option>
+            <option value="news" {% if params.kind == 'news' %}selected{% endif %}>📰 News</option>
+            <option value="social" {% if params.kind == 'social' %}selected{% endif %}>🦋 Social</option>
+        </select>
+    </label>
+    <div class="field actions">
+        <button type="submit">Filter</button>
+        <a class="reset" href="{{ '' if static_build else '/' }}" id="reset">Reset</a>
+    </div>
+</form>
+
+<div class="meta-row">
+    <span id="count">Showing <strong>{{ articles|length }}</strong> of {{ total }} articles</span>
+    {% if updated %}<span>Last update: {{ updated }}</span>{% endif %}
+</div>
+
+<div class="layout">
+    <main class="grid" id="grid">
+        {% for a in articles %}
+        <article class="card{% if a.kind == 'social' %} card-social{% endif %}"
+                 data-source="{{ a.source }}" data-lang="{{ a.lang }}" data-kind="{{ a.kind }}"
+                 data-text="{{ (a.title ~ ' ' ~ a.summary)|lower }}">
+            {% if a.lang == 'pl' %}<span class="pl-flag" title="Polish source">🇵🇱</span>{% endif %}
+            <div class="card-head">
+                {% if a.kind == 'social' %}
+                <span class="tag tag-social" title="Social media post">🦋 {{ a.source }}</span>
+                {% else %}
+                <span class="tag">{{ a.source }}</span>
+                {% endif %}
+                <span class="date-text">{{ a.date }}</span>
+            </div>
+            {% if a.kind == 'social' %}
+            <p class="post-text">{{ a.summary }}</p>
+            <a href="{{ a.link }}" target="_blank" rel="noopener noreferrer" class="read-more">View post &rarr;</a>
+            {% else %}
+            <h3>{{ a.title }}</h3>
+            <p class="summary-text">{{ a.summary }}</p>
+            <a href="{{ a.link }}" target="_blank" rel="noopener noreferrer" class="read-more">Read more &rarr;</a>
+            {% endif %}
+        </article>
+        {% if loop.index == 2 %}{% include "_cow_card.html" %}{% endif %}
+        {% else %}
+        <p class="empty">No articles match your filters. Try a different phrase or reset the filters.</p>
+        {% endfor %}
+        {% if articles|length == 1 %}{% include "_cow_card.html" %}{% endif %}
+        <p class="empty" id="empty-js" hidden>No articles match your filters.</p>
+    </main>
+
+    <aside class="sidebar">
+        <section class="panel">
+            <h2>Articles per source</h2>
+            {% set top = stats[0][1] if stats else 1 %}
+            <ul class="stats">
+                {% for name, n in stats %}
+                <li>
+                    <span class="stat-name">{{ name }}</span>
+                    <span class="stat-bar"><span style="width: {{ (100 * n / top)|round|int }}%"></span></span>
+                    <span class="stat-n">{{ n }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% if not static_build %}
+        <section class="panel">
+            <h2>API</h2>
+            <p class="muted small">JSON: <a href="/api/news">/api/news</a> · health: <a href="/health">/health</a></p>
+        </section>
+        {% endif %}
+    </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+[
+  {
+    "title": "[DEMO] Fictional phishing wave impersonates parcel couriers before Christmas",
+    "summary": "Synthetic scenario: SMS messages ask recipients to pay a small 'customs fee'. The landing page collects card data. All names and domains in this item are invented.",
+    "link": "https://example.com/demo/courier-phishing",
+    "source": "demo-threatwire.example",
+    "lang": "en",
+    "date": "2026-12-19 08:15"
+  },
+  {
+    "title": "",
+    "summary": "[DEMO] Quick OSINT tip: before trusting a viral photo, run a reverse image search on at least two engines and compare the earliest upload dates. All accounts here are fictional. [contains quote post or other embedded content]",
+    "link": "https://example.com/demo/social-osint-tip",
+    "source": "@demo-osint.example",
+    "lang": "en",
+    "kind": "social",
+    "date": "2026-12-19 18:30"
+  },
+  {
+    "title": "[DEMO] Fikcyjna kampania „na BLIK” – oszuści podszywają się pod znajomych",
+    "summary": "Scenariusz szkoleniowy: przejęte konto w komunikatorze wysyła prośby o kod BLIK. Wszystkie dane w tym wpisie są wymyślone na potrzeby demonstracji.",
+    "link": "https://example.com/demo/blik-scam",
+    "source": "fikcyjny-cert.example",
+    "lang": "pl",
+    "date": "2026-12-18 14:40"
+  },
+  {
+    "title": "[DEMO] Made-up ransomware group 'SnowCrypt' targets imaginary logistics firm",
+    "summary": "Synthetic incident report used for testing: initial access via an exposed RDP service, lateral movement with stolen credentials, encryption on day three.",
+    "link": "https://example.com/demo/snowcrypt",
+    "source": "demo-threatwire.example",
+    "lang": "en",
+    "date": "2026-12-17 21:05"
+  },
+  {
+    "title": "",
+    "summary": "[DEMO] Przypomnienie przed świętami: włączcie weryfikację dwuetapową w poczcie i bankowości. Fikcyjne konto szkoleniowe.",
+    "link": "https://example.com/demo/social-2fa",
+    "source": "@demo-cert.example",
+    "lang": "pl",
+    "kind": "social",
+    "date": "2026-12-17 09:10"
+  },
+  {
+    "title": "[DEMO] OSINT exercise: geolocating a photo of a fictional Christmas market",
+    "summary": "Training walkthrough: shadows, signage and a church tower are used to narrow down the location of an invented town square.",
+    "link": "https://example.com/demo/osint-geolocation",
+    "source": "demo-osint-lab.example",
+    "lang": "en",
+    "date": "2026-12-16 10:30"
+  },
+  {
+    "title": "[DEMO] Poradnik: jak sprawdzić, czy link w SMS-ie prowadzi do prawdziwej strony",
+    "summary": "Materiał edukacyjny: rozwijanie skróconych adresów, sprawdzanie domeny i certyfikatu. Przykładowe adresy są fikcyjne.",
+    "link": "https://example.com/demo/sms-link-check",
+    "source": "fikcyjny-cert.example",
+    "lang": "pl",
+    "date": "2026-12-15 09:00"
+  },
+  {
+    "title": "[DEMO] Imaginary CVE-0000-12345 affects a non-existent smart Christmas lights hub",
+    "summary": "Placeholder advisory for UI testing: a hard-coded admin password allows remote control of decorative lights. No real product is affected.",
+    "link": "https://example.com/demo/lights-hub-cve",
+    "source": "demo-vulndb.example",
+    "lang": "en",
+    "date": "2026-12-14 16:20"
+  },
+  {
+    "title": "[DEMO] Ćwiczenie DFIR: analiza logów fikcyjnego serwera sklepu internetowego",
+    "summary": "Syntetyczne logi pokazują próbę ataku słownikowego na panel administratora. Ćwiczenie dla początkujących analityków.",
+    "link": "https://example.com/demo/dfir-logs",
+    "source": "demo-osint-lab.example",
+    "lang": "pl",
+    "date": "2026-12-12 12:00"
+  },
+  {
+    "title": "[DEMO] Training note: why you should rotate API keys after a public commit",
+    "summary": "Educational item: deleting a file from a repository does not remove it from Git history. Revoke the secret first, then clean the history.",
+    "link": "https://example.com/demo/rotate-keys",
+    "source": "demo-vulndb.example",
+    "lang": "en",
+    "date": "2026-12-10 07:45"
+  }
+]

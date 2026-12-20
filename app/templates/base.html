@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="{{ github_user }}">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="stylesheet" href="{{ asset('style.css') }}">
+    <title>{% block title %}{{ app_name }} – OSINT & Cyber Daily Feed{% endblock %}</title>
+</head>
+<body{% if static_build %} data-static="1"{% endif %}>
+    <div class="container">
+        <header class="site-header">
+            <div class="title-row">
+                <h1><a href="{{ '' if static_build else '/' }}">🛡️ {{ app_name }}</a></h1>
+                <span class="badge badge-version" title="Application version">v{{ version }}</span>
+                {% if mode %}<span class="badge badge-{{ mode }}" title="Data source mode">{{ mode|upper }}</span>{% endif %}
+                <button type="button" id="snow-toggle" class="snow-btn" aria-pressed="false" title="Christmas mode">❄️ Snow</button>
+            </div>
+            <p class="subtitle">OSINT &amp; cybersecurity news digest – your morning coffee with a Cyber Cow ☕ 🐂</p>
+        </header>
+
+        {% block content %}{% endblock %}
+
+        <footer class="site-footer">
+            <span>{{ app_name }} v{{ version }}</span>
+            <span>Author: <a href="{{ github_url }}" target="_blank" rel="noopener noreferrer">@{{ github_user }}</a></span>
+            <span><a href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">Source code</a></span>
+            <span class="muted">Demo &amp; educational project</span>
+        </footer>
+    </div>
+    <script src="{{ asset('app.js') }}"></script>
+</body>
+</html>

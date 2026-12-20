@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Error – {{ app_name }}{% endblock %}
+{% block content %}
+<section class="panel error-panel">
+    <h2>⚠️ Something went wrong</h2>
+    <p>{{ message }}</p>
+    <p><a class="read-more" href="/">&larr; Back to the feed</a></p>
+</section>
+{% endblock %}
