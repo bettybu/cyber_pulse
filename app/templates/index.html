@@ -75,6 +75,7 @@
     </main>
 
     <aside class="sidebar">
+        {% include "_challenges.html" %}
         <section class="panel">
             <h2>Articles per source</h2>
             {% set top = stats[0][1] if stats else 1 %}
